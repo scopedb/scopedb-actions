@@ -49,7 +49,7 @@ export async function installScope(options: InstallOptions): Promise<InstallResu
   try {
     let archivePath: string;
     if (target.archiveExt === 'zip') {
-      zipTempDir = await mkdtemp(join(process.env.RUNNER_TEMP || tmpdir(), 'setup-scope-'));
+      zipTempDir = await mkdtemp(join(process.env.RUNNER_TEMP || tmpdir(), 'scopedb-actions-'));
       archivePath = await toolCache.downloadTool(
         releaseDownloadUrl(version, assetName),
         join(zipTempDir, assetName),

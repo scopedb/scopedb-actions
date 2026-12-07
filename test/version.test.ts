@@ -21,7 +21,7 @@ it.each([undefined, '', 'github-token'])('looks up latest with the configured AP
   expect(options?.redirect).toBe('error');
   const headers = new Headers(options?.headers);
   expect(headers.get('accept')).toBe('application/vnd.github+json');
-  expect(headers.get('user-agent')).toBe('scopedb-setup-scope');
+  expect(headers.get('user-agent')).toBe('scopedb-actions');
   expect(headers.get('authorization')).toBe(token ? `Bearer ${token}` : null);
 });
 

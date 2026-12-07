@@ -12,4 +12,4 @@ types:
   - ci
   - chore
   - revert
-targetUrl: https://github.com/scopedb/setup-scope/blob/main/.github/semantic.yml
+targetUrl: https://github.com/scopedb/scopedb-actions/blob/main/.github/semantic.yml

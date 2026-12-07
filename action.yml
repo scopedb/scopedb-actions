@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: "Setup ScopeDB CLI"
+name: "ScopeDB Actions"
 description: "Install the ScopeDB CLI (scope) and optionally authenticate to ScopeDB Cloud with GitHub OIDC."
 author: "ScopeDB, Inc."
 branding:

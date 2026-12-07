@@ -70,7 +70,7 @@ export async function resolveVersion(spec: string, options: ResolveVersionOption
 async function fetchJson(url: string, token: string | undefined, fetchFn: FetchFn): Promise<unknown> {
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'scopedb-setup-scope',
+    'User-Agent': 'scopedb-actions',
   };
   if (token?.trim() && new URL(url).origin === 'https://api.github.com') {
     headers.Authorization = `Bearer ${token.trim()}`;
@@ -93,7 +93,7 @@ async function proxyAwareFetch(input: string | URL | Request, init?: RequestInit
       headers[key] = value;
     });
   }
-  const client = new HttpClient('scopedb-setup-scope', [], { allowRedirects: false });
+  const client = new HttpClient('scopedb-actions', [], { allowRedirects: false });
   const response = await client.get(url, headers);
   const status = response.message.statusCode ?? 0;
   const body = await response.readBody();
