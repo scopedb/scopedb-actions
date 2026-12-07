@@ -1,0 +1,50 @@
+# Copyright 2026 ScopeDB, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: "Setup ScopeDB CLI"
+description: "Install the ScopeDB CLI (scope) and optionally authenticate to ScopeDB Cloud with GitHub OIDC."
+author: "ScopeDB, Inc."
+branding:
+  icon: "terminal"
+  color: "blue"
+
+inputs:
+  version:
+    description: "ScopeDB CLI version: latest, an exact version such as v0.3.0 or 0.4.0-rc.1, or a semver range such as 0.3 or 0.3.x."
+    required: false
+    default: 'latest'
+  workspace-id:
+    description: "ScopeDB workspace ID for GitHub OIDC authentication. Omit to only install scope."
+    required: false
+    default: ''
+  audience:
+    description: "OIDC token audience: the ScopeDB Cloud control-plane origin."
+    required: false
+    default: 'https://control.scopedb.cloud'
+  token:
+    description: "GitHub token for looking up CLI versions through the GitHub Releases API."
+    required: false
+    default: "${{ github.server_url == 'https://github.com' && github.token || '' }}"
+
+outputs:
+  version:
+    description: "Installed ScopeDB CLI version without the leading v."
+  scope-path:
+    description: "Full path to the installed scope executable."
+  authenticated:
+    description: "'true' if OIDC authentication ran, 'false' otherwise."
+
+runs:
+  using: "node24"
+  main: "dist/index.js"
