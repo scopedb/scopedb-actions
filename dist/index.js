@@ -24551,7 +24551,7 @@ async function installScope(options) {
   try {
     let archivePath;
     if (target.archiveExt === "zip") {
-      zipTempDir = await (0, import_promises.mkdtemp)((0, import_node_path.join)(process.env.RUNNER_TEMP || (0, import_node_os.tmpdir)(), "setup-scope-"));
+      zipTempDir = await (0, import_promises.mkdtemp)((0, import_node_path.join)(process.env.RUNNER_TEMP || (0, import_node_os.tmpdir)(), "scopedb-actions-"));
       archivePath = await toolCache.downloadTool(
         releaseDownloadUrl(version, assetName),
         (0, import_node_path.join)(zipTempDir, assetName)
@@ -24631,7 +24631,7 @@ async function requestIdToken(endpoint, requestToken, audience) {
   if (audience) {
     url.searchParams.set("audience", audience);
   }
-  const http2 = new HttpClient("scopedb-setup-scope", [], { allowRedirects: false });
+  const http2 = new HttpClient("scopedb-actions", [], { allowRedirects: false });
   const response = await http2.get(url.toString(), {
     Authorization: `Bearer ${requestToken}`,
     Accept: "application/json"
@@ -24692,7 +24692,7 @@ async function resolveVersion(spec, options = {}) {
 async function fetchJson(url, token, fetchFn) {
   const headers = {
     Accept: "application/vnd.github+json",
-    "User-Agent": "scopedb-setup-scope"
+    "User-Agent": "scopedb-actions"
   };
   if (token?.trim() && new URL(url).origin === "https://api.github.com") {
     headers.Authorization = `Bearer ${token.trim()}`;
@@ -24714,7 +24714,7 @@ async function proxyAwareFetch(input, init) {
       headers[key] = value;
     });
   }
-  const client = new HttpClient("scopedb-setup-scope", [], { allowRedirects: false });
+  const client = new HttpClient("scopedb-actions", [], { allowRedirects: false });
   const response = await client.get(url, headers);
   const status = response.message.statusCode ?? 0;
   const body = await response.readBody();

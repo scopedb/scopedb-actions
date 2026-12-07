@@ -15,7 +15,7 @@ it('parses the release manifest and rejects malformed, empty, or duplicate entri
 });
 
 it('verifies the file against its SHA-256 digest and identifies a mismatched archive', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'setup-scope-'));
+  const root = await mkdtemp(join(tmpdir(), 'scopedb-actions-'));
   const filePath = join(root, 'scope.zip');
   try {
     await writeFile(filePath, 'abc');

@@ -69,7 +69,7 @@ async function requestIdToken(endpoint: URL, requestToken: string, audience?: st
   if (audience) {
     url.searchParams.set('audience', audience);
   }
-  const http = new HttpClient('scopedb-setup-scope', [], { allowRedirects: false });
+  const http = new HttpClient('scopedb-actions', [], { allowRedirects: false });
   const response = await http.get(url.toString(), {
     Authorization: `Bearer ${requestToken}`,
     Accept: 'application/json',

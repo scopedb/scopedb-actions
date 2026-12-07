@@ -24,7 +24,7 @@ let manifest: string;
 
 beforeEach(async () => {
   vi.resetAllMocks();
-  root = await mkdtemp(join(tmpdir(), 'setup-scope-'));
+  root = await mkdtemp(join(tmpdir(), 'scopedb-actions-'));
   cache = join(root, 'cache');
   extracted = join(root, 'extracted');
   archive = join(root, 'archive');
